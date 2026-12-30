@@ -83,6 +83,7 @@ function paint(){
  var left=Math.max(0,END-Date.now()),out=left===0,d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,x=Math.floor(left/1e3)%60;
  g('count').textContent=out?T('نزلت اللعبة 🎉','Out now 🎉'):d+T(' يوم ',' d ')+[h,m,x].map(function(n){return String(n).padStart(2,'0')}).join(':');
  g('wish').hidden=out;g('dl').hidden=!out;
+ if(out){var c=g('open'),n=g('now');if(c.parentNode!==n){c.parentNode.insertBefore(n.firstElementChild,c);n.insertBefore(c,n.firstElementChild)}var s=document.querySelector('.info span');s.setAttribute('data-ar','متاحة الآن');s.setAttribute('data-en','Available now');s.textContent=T('متاحة الآن','Available now')}
  if(out&&wished&&get('auto')!=='1'&&location.protocol.indexOf('http')===0){put('auto','1');fetch('sbeet.apk',{method:'HEAD'}).then(function(r){if(r.ok)g('dl').click();else put('auto','0')}).catch(function(){put('auto','0')})}
  g('wish').textContent=wished?T('❤️ في أمنياتك','❤️ In your wishlist'):T('🤍 أضف للأمنيات وتنزل لك تلقائياً','🤍 Wishlist and auto-download');
  g('stars').hidden=!out;
